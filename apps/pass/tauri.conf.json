@@ -58,7 +58,7 @@
     "targets": "all",
     "createUpdaterArtifacts": true,
     "publisher": "Veydan Project",
-    "license": "LicenseRef-PolyForm-Perimeter-1.0.1",
+    "license": "AGPL-3.0-only",
     "copyright": "Copyright 2026 Veydan Project",
     "category": "Productivity",
     "longDescription": "Veydan Pass keeps passwords and one-time codes (TOTP), with a password generator and its history. The vault lives encrypted on your device; sync between devices is end-to-end encrypted.",
