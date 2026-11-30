@@ -14,7 +14,7 @@
 #                                                    # with the Apple variables the CLI reads (13.6)
 # The product is space when none is given. Arguments after the mode go to
 # `tauri ios build`. What is built lands in release-assets/ios/, named for
-# a release (Veydan_5.2.0_ios-arm64-unsigned.ipa).
+# a release (vSpace_5.2.0_ios-arm64-unsigned.ipa).
 #
 # Each product builds into data/target-ios/<product>, as Android does
 # (scripts/android/apk.sh). gen/apple/build is removed first: the CLI of
@@ -95,6 +95,11 @@ case "$MODE" in
       echo ">> a signed build needs APPLE_API_ISSUER, APPLE_API_KEY and APPLE_API_KEY_PATH (automatic signing) or IOS_CERTIFICATE, IOS_CERTIFICATE_PASSWORD and IOS_MOBILE_PROVISION (13.6)"
       exit 1
     fi
+    # The tauri CLI archives every target unsigned and signs the app alone;
+    # the app signs its share extension (Space, Chat) ad hoc with the
+    # extension's entitlements in that archive (the phase "Sign The Share
+    # Extension" of gen/apple/project.yml), so the export keeps its app group;
+    # check-ipa.sh below refuses an .ipa where it did not.
     # The build archives and signs, then exports through Apple. When the
     # export alone fails on a lost network (scripts/ios/apple-net.sh), it is
     # done again from the archive just made — the build is not — at most
@@ -159,6 +164,7 @@ PLIST
     rm -f "$build_log" "$started"
     ipa="$(find "$ipa_dir" -type f -name "*.ipa" -print -quit)"
     [ -n "$ipa" ] || { echo ">> no .ipa under $ipa_dir"; find "$GEN_APPLE/build" -maxdepth 3 | head -n 40; exit 1; }
+    bash "$IOS_SCRIPTS_DIR/check-ipa.sh" "$ipa"
     cp "$ipa" "$OUT/${ASSET_NAME}_${PRODUCT_VERSION}_ios-arm64.ipa"
     echo ">> signed ipa: $OUT/${ASSET_NAME}_${PRODUCT_VERSION}_ios-arm64.ipa"
     ;;

@@ -19,6 +19,7 @@
     "pass": {
       "kind": "product",
       "app": "apps/pass",
+      "label": "vPass",
       "tagline": {
         "en": "Passwords and one-time codes, encrypted and synced.",
         "ru": "Пароли и одноразовые коды — зашифрованы и синхронизируются.",

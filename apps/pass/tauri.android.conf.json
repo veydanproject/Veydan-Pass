@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Veydan Pass",
+  "productName": "vPass",
   "identifier": "net.veydan.pass",
   "build": {
     "devUrl": "http://localhost:1470",
@@ -9,7 +9,7 @@
   "app": {
     "windows": [
       {
-        "title": "Veydan Pass",
+        "title": "vPass",
         "width": 420,
         "height": 860
       }
