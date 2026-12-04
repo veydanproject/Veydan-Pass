@@ -110,6 +110,18 @@ mod tests {
         assert!(registry.handler_names().is_empty());
     }
 
+    /// Spec 9.2, rule 2: every type Pass registers is in one of the two
+    /// lists of the garbage collection — the types that keep no blob of
+    /// format v1 in any build, and those that keep them — and in one only;
+    /// asked with a payload that hides a blob in every field, no handler
+    /// names one for a type of the first list.
+    #[test]
+    fn every_type_pass_syncs_is_classed_for_the_blobs_of_format_v1() {
+        let registry = veydan_shell::sync_registry(product(), module_list()).unwrap();
+        registry.check_v1_classes().unwrap();
+        tauri::async_runtime::block_on(registry.check_no_v1_blob_refs()).unwrap();
+    }
+
     /// The data file of Pass: the core's, the lock's and sync's tables,
     /// and pass's. No table of notes, browser or ssh.
     #[test]
