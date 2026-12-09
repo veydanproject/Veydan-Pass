@@ -49,6 +49,7 @@ sync_create_vault shell all
 sync_debug_clear shell all
 sync_debug_get shell all
 sync_debug_set shell all
+sync_device_forget shell all
 sync_get_config shell all
 sync_join_vault shell all
 sync_leave shell all
@@ -71,9 +72,15 @@ tray_settings_get shell desktop
 tray_settings_set shell desktop
 update_check shell all
 update_open shell all
+update_required shell all
+update_required_open shell all
+update_required_check shell all
+update_required_shown shell all
+update_required_busy shell all
 update_supported shell desktop
 updater_check shell desktop
 updater_install shell desktop
 vault_replaced_keys shell all
+vault_replaced_keys_give_up shell all
 vault_replaced_keys_open shell all
 window_minimize shell desktop
