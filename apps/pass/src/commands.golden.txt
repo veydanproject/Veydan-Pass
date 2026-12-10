@@ -58,6 +58,7 @@ sync_run_now shell all
 sync_set_config shell all
 sync_status shell all
 sync_trigger shell all
+sync_unsynced_counts shell all
 totp_add pass all
 totp_copy pass desktop
 totp_delete pass all
