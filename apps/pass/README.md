@@ -135,7 +135,7 @@ Here is exactly what protects what.
   it on. They are in the app's local database; protect the disk with
   full-disk encryption.
 - **App lock** — a PIN or password, auto-lock after inactivity, and a
-  one-time **recovery key** that lets you set a new PIN without losing data.
+  **seed phrase** that lets you set a new PIN without losing data.
 - **No account, no telemetry.** The app talks to your own sync storage, to
   GitHub to check for updates and, about once a day, to a Veydan server or
   GitHub for the signed list of app versions that must be updated; that
