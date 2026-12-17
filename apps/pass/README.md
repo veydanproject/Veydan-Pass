@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/images/logo.png" width="112" alt="Veydan Pass logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
+    <img src="docs/images/logo-light.svg" width="380" alt="The logo of Veydan Pass: Identity. Security. Control.">
+  </picture>
 </p>
 
 <h1 align="center">Veydan Pass</h1>
@@ -10,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/veydanproject/Veydan-Pass/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/veydanproject/Veydan-Pass?style=flat-square&color=ff7a18&label=release"></a>
+  <a href="https://github.com/veydanproject/Veydan-Pass/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/veydanproject/Veydan-Pass?style=flat-square&color=2fa08e&label=release"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux%20·%20Android-0b0d14?style=flat-square">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0-0b0d14?style=flat-square"></a>
 </p>
@@ -51,13 +54,14 @@
 - Entries with title, username, URL, password, a note and tags.
 - **Search** by title, username, URL or tag.
 - **One click** copies the username, the password or the current code.
-- Passwords are hidden until you choose to show them.
+- Passwords are hidden until you choose to show them, and a shown one hides
+  itself again after 30 seconds.
 - Link one or more **2FA codes** to an entry, and pick the one shown in the
   list.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screen-card-dark.png">
-  <img alt="A password entry with its 2FA code" src="docs/images/screen-card-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screen-card-dark.webp">
+  <img alt="A password entry with its 2FA code" src="docs/images/screen-card-light.webp">
 </picture>
 
 ### One-time codes (2FA / TOTP)
@@ -80,11 +84,12 @@ the command palette.
 ## On your phone
 
 The Android app has your passwords, 2FA codes and the generator, synced with
-your computer.
+your computer. On an unfolded phone or a small tablet the list and the open
+entry stand side by side.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/phones-dark.png">
-  <img alt="Veydan Pass on Android: passwords, 2FA codes and the generator" src="docs/images/phones-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/phones-dark.webp">
+  <img alt="Veydan Pass on Android: passwords, 2FA codes and the generator" src="docs/images/phones-light.webp">
 </picture>
 
 ## Sync between your devices
@@ -97,12 +102,11 @@ from your other devices with the same passphrase:
 - **an S3-compatible bucket** (AWS S3, MinIO, Cloudflare R2…);
 - **a WebDAV share** (Nextcloud and others).
 
-Sync is in **beta**.
-
 ## Download
 
 Get the latest version from the
 **[releases page](https://github.com/veydanproject/Veydan-Pass/releases/latest)**.
+Under its icon the app is called **vPass**.
 
 | Platform | What to download |
 |---|---|
@@ -112,8 +116,7 @@ Get the latest version from the
 | **Linux** (x64) | `.AppImage`, or `.deb` / `.rpm` for your distribution |
 | **Android** 8.0 and newer (64-bit ARM) | the `.apk` |
 
-If macOS refuses to open the app on the first launch, right-click it and
-choose **Open**.
+The macOS app is signed with our Developer ID and notarized by Apple.
 
 The app updates itself when a new version comes out. Installed from a
 `.deb` or `.rpm`? The app tells you about the new version, and you install it
@@ -134,8 +137,9 @@ Here is exactly what protects what.
   entries, the secrets of 2FA codes, and the generator history if you turn
   it on. They are in the app's local database; protect the disk with
   full-disk encryption.
-- **App lock** — a PIN or password, auto-lock after inactivity, and a
-  **seed phrase** that lets you set a new PIN without losing data.
+- **App lock** — a PIN or password, auto-lock after inactivity, after three
+  wrong tries a wait that grows each time, and a **seed phrase** that lets
+  you set a new PIN without losing data.
 - **No account, no telemetry.** The app talks to your own sync storage, to
   GitHub to check for updates and, about once a day, to a Veydan server or
   GitHub for the signed list of app versions that must be updated; that

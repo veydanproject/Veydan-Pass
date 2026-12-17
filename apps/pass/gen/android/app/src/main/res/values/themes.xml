@@ -1,6 +1,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Theme.veydanpass" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Customize your theme here. -->
+        <!-- The page's background (the light theme): the splash and what the page has not drawn yet. -->
+        <item name="android:windowBackground">#eceef3</item>
+        <item name="android:colorBackground">#eceef3</item>
+        <!-- The splash of Android 12+ (its own white or black otherwise). -->
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">#eceef3</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 </resources>
